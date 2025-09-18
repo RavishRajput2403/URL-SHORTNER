@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Home Page</title>
+      <style>
+            body {
+                  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                  background: #f9f9f9;
+                  color: #333;
+                  padding: 30px;
+            }
+
+            h1 {
+                  color: #444;
+            }
+
+            form {
+                  margin-top: 20px;
+                  background: #fff;
+                  padding: 20px;
+                  border-radius: 8px;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                  max-width: 400px;
+            }
+
+            label {
+                  display: block;
+                  margin-bottom: 8px;
+                  font-weight: bold;
+            }
+
+            input {
+                  padding: 10px;
+                  width: 100%;
+                  border: 1px solid #ccc;
+                  border-radius: 5px;
+                  margin-bottom: 15px;
+            }
+
+            button {
+                  padding: 10px 20px;
+                  background: #0078d7;
+                  color: white;
+                  border: none;
+                  border-radius: 5px;
+                  cursor: pointer;
+                  font-size: 14px;
+            }
+
+            button:hover {
+                  background: #005fa3;
+            }
+
+            p {
+                  margin-top: 20px;
+                  font-size: 16px;
+            }
+
+            a {
+                  color: #0078d7;
+                  text-decoration: none;
+            }
+
+            a:hover {
+                  text-decoration: underline;
+            }
+
+            table {
+                  margin-top: 30px;
+                  width: 100%;
+                  border-collapse: collapse;
+                  background: #fff;
+                  border-radius: 8px;
+                  overflow: hidden;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            th,
+            td {
+                  padding: 12px;
+                  border-bottom: 1px solid #ddd;
+                  text-align: left;
+            }
+
+            th {
+                  background: #0078d7;
+                  color: white;
+            }
+
+            tr:hover {
+                  background: #f1f1f1;
+            }
+      </style>
+</head>
+
+<body>
+      <h1>URL Shortener</h1>
+
+      <% if (typeof id !=="undefined" && id) { %>
+            <p>
+                  URL Generated:
+                  <a href="http://localhost:8001/url/<%= id %>" target="_blank">
+                        http://localhost:8001/url/<%= id %>
+                  </a>
+            </p>
+            <% } %>
+
+                  <div>
+                        <form method="POST" action="/url">
+                              <label for="url">Enter your original URL</label>
+                              <input id="url" type="text" name="url" placeholder="https://example.com" required />
+                              <button type="submit">Generate</button>
+                        </form>
+                  </div>
+
+                  <div>
+                        <% if (typeof urls !=="undefined" && urls.length) { %>
+                              <table>
+                                    <thead>
+                                          <tr>
+                                                <th>S.No</th>
+                                                <th>Short ID</th>
+                                                <th>Redirect URL</th>
+                                                <th>Clicks</th>
+                                          </tr>
+                                    </thead>
+                                    <tbody>
+                                          <% urls.forEach((url, index)=> { %>
+                                                <tr>
+                                                      <td>
+                                                            <%= index + 1 %>
+                                                      </td>
+                                                      <td>
+                                                            <%= url.shortId %>
+                                                      </td>
+                                                      <td>
+                                                            <a href="<%= url.redirectUrl %>" target="_blank">
+                                                                  <%= url.redirectUrl %>
+                                                            </a>
+                                                      </td>
+                                                      <td>
+                                                            <%= url.visitHistory.length %>
+                                                      </td>
+                                                </tr>
+                                                <% }) %>
+                                    </tbody>
+                              </table>
+                              <% } %>
+                  </div>
+</body>
+
+</html>
